@@ -302,7 +302,7 @@ impl ConversationService {
             }
         }
 
-        conversations.sort_by(|a, b| b.modified.cmp(&a.modified));
+        conversations.sort_by_key(|conv| std::cmp::Reverse(conv.modified));
         Ok(conversations)
     }
 
