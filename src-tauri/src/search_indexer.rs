@@ -356,10 +356,8 @@ impl SearchIndexer {
                     }
                     ConversationEvent::Summary {
                         summary: Some(s), ..
-                    } => {
-                        if title.is_none() {
-                            title = Some(s.clone());
-                        }
+                    } if title.is_none() => {
+                        title = Some(s.clone());
                     }
                     _ => {}
                 },
